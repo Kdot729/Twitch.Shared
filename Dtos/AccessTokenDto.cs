@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Twitch.Shared.DTOs
+namespace Twitch.Shared.Dtos
 {
     public class AccessTokenDTO
     {

@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Options;
 using Twitch.Shared.Configurations;
-using Twitch.Shared.DTOs;
+using Twitch.Shared.Dtos;
 using Twitch.Shared.Utilities;
 
 namespace Twitch.Shared.Services
