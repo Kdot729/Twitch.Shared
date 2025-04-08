@@ -1,4 +1,5 @@
 using System.Net.Http.Json;
+using System.Text.Json;
 
 namespace Twitch.Shared.Utilities
 {
@@ -8,6 +9,13 @@ namespace Twitch.Shared.Utilities
         {
             return await content.ReadFromJsonAsync<Model>()
                 ?? throw new Exception("Deserialization returned null.");
+        }
+
+        public static Task<Model> DeserializeAsync<Model>(string json)
+        {
+            var result = JsonSerializer.Deserialize<Model>(json);
+            return Task.FromResult(result
+                ?? throw new Exception("Deserialization returned null."));
         }
     }
 }
