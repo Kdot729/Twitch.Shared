@@ -1,10 +1,11 @@
 using System.Text.Json.Serialization;
+using Twitch.Shared.Interfaces;
 
 namespace Twitch.Shared.Dtos
 {
     public class VodCreatedAtDto
     {
-        [JsonPropertyName("created_at")]
-        public required DateTime CreatedAt { get; set; }
+       [JsonPropertyName("created_at")]
+        public DateTime? CreatedAt { get; set; }
     }
 }
