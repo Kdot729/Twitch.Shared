@@ -8,10 +8,10 @@ namespace Twitch.Shared.Repositories
     {
         private readonly IMongoCollection<TypeDocument> _collection = mongoClientProvider.GetTypedCollection<TypeDocument>(mongoConfig.Value.CollectionName);
 
-        public async Task EnsureCreatedAtIndexAsync()
+        public async Task EnsureCreatedAtIndexAsync(string documentKey, string indexName)
         {
-            var indexKeys = Builders<TypeDocument>.IndexKeys.Ascending("created_at");
-            var options = new CreateIndexOptions { Name = "createdAt_index" };
+            var indexKeys = Builders<TypeDocument>.IndexKeys.Ascending(documentKey);
+            var options = new CreateIndexOptions { Name = indexName };
             var model = new CreateIndexModel<TypeDocument>(indexKeys, options);
 
             await _collection.Indexes.CreateOneAsync(model);
